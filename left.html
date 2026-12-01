@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>R11213015 - MENU</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Segoe UI", sans-serif;
+    color: white;
+    background:
+        radial-gradient(circle at top left, #202b65, transparent 45%),
+        radial-gradient(circle at bottom right, #51176b, transparent 45%),
+        #080b18;
+    overflow-x: hidden;
+}
+
+.menu-container {
+    width: min(90%, 430px);
+    padding: 35px 25px;
+    border: 1px solid rgba(0, 225, 255, 0.35);
+    border-radius: 25px;
+    background: rgba(15, 22, 45, 0.8);
+    box-shadow: 0 0 35px rgba(0, 225, 255, 0.12);
+    backdrop-filter: blur(15px);
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 25px;
+    letter-spacing: 2px;
+    color: #70faff;
+    text-shadow: 0 0 15px #00d9ff;
+    white-space: nowrap;
+}
+
+.header p {
+    margin-top: 10px;
+    color: #a7b7d9;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.menu-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 17px 18px;
+    text-decoration: none;
+    color: white;
+    border: 1px solid rgba(116, 145, 255, 0.3);
+    border-radius: 14px;
+    background: linear-gradient(
+        110deg,
+        rgba(35, 52, 91, 0.8),
+        rgba(22, 28, 56, 0.8)
+    );
+    overflow: hidden;
+    transition: 0.3s ease;
+}
+
+.menu-item::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 80%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(0, 238, 255, 0.18),
+        transparent
+    );
+    transform: skewX(-20deg);
+    transition: 0.5s;
+}
+
+.menu-item:hover::before {
+    left: 140%;
+}
+
+.menu-item:hover {
+    transform: translateX(8px) scale(1.02);
+    border-color: #00f0ff;
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.25);
+}
+
+.number {
+    color: #00eaff;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.icon {
+    font-size: 25px;
+}
+
+.item-text {
+    flex: 1;
+}
+
+.item-text h3 {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.item-text p {
+    font-size: 11px;
+    color: #9cadd0;
+}
+
+.arrow {
+    font-size: 22px;
+    color: #00eaff;
+    transition: 0.3s;
+}
+
+.menu-item:hover .arrow {
+    transform: translateX(5px);
+}
+
+.footer {
+    margin-top: 25px;
+    text-align: center;
+    font-size: 11px;
+    color: #65769b;
+    letter-spacing: 2px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="menu-container">
+
+    <div class="header">
+        <h1>R11213015 - MENU</h1>
+        <p>SELECT YOUR DESTINATION</p>
+    </div>
+
+    <nav class="menu">
+
+    <a class="menu-item" href="https://www.google.com" target="right_content">
+        <span class="number">01</span>
+        <span class="icon">🌐</span>
+        <span class="item-text">
+            <h3>Google 搜尋</h3>
+            <p>Explore the world</p>
+        </span>
+        <span class="arrow">›</span>
+    </a>
+
+    <a class="menu-item" href="https://tinyurl.com/msewth7a" target="right_content">
+        <span class="number">02</span>
+        <span class="icon">🎬</span>
+        <span class="item-text">
+            <h3>阮世英私人 AI</h3>
+            <p>Watch your point</p>
+        </span>
+        <span class="arrow">›</span>
+    </a>
+
+    <a class="menu-item" href="https://www.github.com" target="right_content">
+        <span class="number">03</span>
+        <span class="icon">💻</span>
+        <span class="item-text">
+            <h3>GitHub 程式</h3>
+            <p>Discover new technology</p>
+        </span>
+        <span class="arrow">›</span>
+    </a>
+
+    <a class="menu-item" href="https://www.wikipedia.org" target="right_content">
+        <span class="number">04</span>
+        <span class="icon">📚</span>
+        <span class="item-text">
+            <h3>Wikipedia 知識</h3>
+            <p>Learn something new</p>
+        </span>
+        <span class="arrow">›</span>
+    </a>
+
+    <a class="menu-item" href="https://chatgpt.com" target="right_content">
+        <span class="number">05</span>
+        <span class="icon">🤖</span>
+        <span class="item-text">
+            <h3>AI 智慧助手</h3>
+            <p>Unlock your creativity</p>
+        </span>
+        <span class="arrow">›</span>
+    </a>
+
+</nav>
+
+    <div class="footer">
+        ✦ NEXT GENERATION INTERFACE ✦
+    </div>
+
+</div>
+
+<script>
+document.querySelectorAll(".menu-item").forEach(item => {
+    item.addEventListener("click", function() {
+        console.log(
+            "正在前往：" +
+            this.querySelector("h3").textContent
+        );
+    });
+});
+</script>
+
+</body>
+</html>
