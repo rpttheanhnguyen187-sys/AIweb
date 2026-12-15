@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <title>Luxury Shop</title>
+</head>
+<body style="background-color: #FAF8F5; color: black; font-family: Arial, sans-serif;">
+    <marquee><h1>Welcome Welcome</h1></marquee>
+    <h2>Luxury Shop</h2>
+    
+    <!-- 1. Đổi action="#" thành action="" để gửi dữ liệu cho PHP xử lý -->
+    <form action="" method="post">
+        <div>
+            <label>
+                <!-- 2. Đổi name="product" thành name="lv" để khớp với $_POST['lv'] -->
+                <input type="checkbox" name="lv" value="1">
+                <strong>Louis V Jacket (38000 NTD)</strong>
+            </label><br>
+            <img src="kris.jpg" alt="Louis V Jacket" width="250">
+        </div>
+        <br>
+        <div>
+            <label>
+                <!-- 2. Đổi name="product" thành name="cc" để khớp với $_POST['cc'] -->
+                <input type="checkbox" name="cc" value="1">
+                <strong>Dior (28000 NTD)</strong>
+            </label><br>
+            <img src="dior.jpg" alt="Dior" width="250">
+        </div>
+        <br>
+        <div>
+            <p><strong>二、附件：飾1（100元）</strong></p>
+            <label><input type="radio" name="a" value="0" checked> 0</label>
+            <label><input type="radio" name="a" value="1"> 1</label>
+            <label><input type="radio" name="a" value="2"> 2</label>
+            <label><input type="radio" name="a" value="3"> 3</label>
+        </div>
+        <p>
+            <input type="submit" value="點我送出">
+        </p>
+    </form>
+
+    <!-- 3. Đưa khối PHP vào bên trong thẻ <body> -->
+   <?php
+error_reporting(0);
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $lv = $_POST['lv'];
+    $cc = $_POST['cc'];
+    $a  = $_POST['a'];
+    $sum = 0;
+
+    if ($lv) {
+        echo "您買了一個LV包包，恭喜！恭喜！<br>";
+        $sum += 38000;
+    }
+
+    if ($cc) {
+        echo "您買了一個dior包包，恭喜！<br>";
+        $sum += 28000;
+    }
+
+    if ($a) {
+        echo "您買了 $a 個吊飾，恭喜 $a 點點！<br>";
+        $sum += $a * 100;
+    }
+
+    if ($lv || $cc) {
+        echo "總價=" . $sum . "，從您的帳戶扣除，謝謝光臨";
+    } else {
+        echo "最少要買一個包包喔";
+    }
+}
+?>
+
+
+</body>
+</html>
